@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Flip Clock</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --card-bg: #333333;
+            --text-color: #e0e0e0;
+            --font-size: 80px;
+            --clock-height: 120px;
+            --clock-width: 90px;
+            --anim-speed: 0.6s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .clock {
+            display: flex;
+            gap: 15px;
+        }
+
+        .flip-unit {
+            position: relative;
+            height: var(--clock-height);
+            width: var(--clock-width);
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            text-align: center;
+            line-height: var(--clock-height);
+            font-size: var(--font-size);
+            font-weight: bold;
+            color: var(--text-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        /* Divider line in the middle */
+        .flip-unit::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0,0,0,0.4);
+            z-index: 5;
+        }
+
+        .unit-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            width: 100%;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+        }
+
+        /* Flip Animation Classes */
+        .flip {
+            animation: flipDown var(--anim-speed) ease-in;
+        }
+
+        @keyframes flipDown {
+            0% { transform: rotateX(0deg); }
+            50% { transform: rotateX(-90deg); }
+            100% { transform: rotateX(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock">
+        <div class="flip-unit" id="hours">
+            <span class="number">00</span>
+            <div class="unit-label">Hours</div>
+        </div>
+        <div class="flip-unit" id="minutes">
+            <span class="number">00</span>
+            <div class="unit-label">Minutes</div>
+        </div>
+        <div class="flip-unit" id="seconds">
+            <span class="number">00</span>
+            <div class="unit-label">Seconds</div>
+        </div>
+    </div>
+
+    <script type='text/javascript' src='https://www.highperformanceformat.com/6b25298f59fa9fd6210219bfda86bdd7/invoke.js'></script>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            const time = {
+                hours: String(now.getHours()).padStart(2, '0'),
+                minutes: String(now.getMinutes()).padStart(2, '0'),
+                seconds: String(now.getSeconds()).padStart(2, '0')
+            };
+
+            for (const unit in time) {
+                const element = document.getElementById(unit);
+                const numberSpan = element.querySelector('.number');
+                const currentValue = numberSpan.innerText;
+
+                if (currentValue !== time[unit]) {
+                    // Trigger animation
+                    element.classList.remove('flip');
+                    void element.offsetWidth; // Trigger reflow
+                    element.classList.add('flip');
+                    
+                    // Update value
+                    numberSpan.innerText = time[unit];
+                }
+            }
+        }
+
+        // Run clock every second
+        setInterval(updateClock, 1000);
+        updateClock(); // Initial call
+    </script>
+</body>
+  </html>
+  
